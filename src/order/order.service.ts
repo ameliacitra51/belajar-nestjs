@@ -8,6 +8,7 @@ import { UserEntity } from 'src/user/entities/user.entity';
 import { OrderItemEntity } from './entities/order-item.entity';
 import { CartEntity } from 'src/cart/entities/cart.entity';
 import { ProductEntity } from 'src/product/entities/product.entity';
+import { DirectOrderDto } from './dto/direct-order.dto';
 
 @Injectable()
 export class OrderService {
@@ -60,6 +61,37 @@ export class OrderService {
 
     await this.cartRepo.remove(cartItems);
     return this.orderRepo.save(order);
+  }
+
+  async directOrder(dto: DirectOrderDto) {
+    const user = await this.userRepo.findOne({ where: { id: dto.userId } });
+    if (!user) throw new NotFoundException('User tidak ditemukan');
+
+    const product = await this.productRepo.findOne({
+      where: { id: dto.productId },
+    });
+    if (!product) throw new NotFoundException('Product tidak ditemukan');
+
+    if (product.stock < dto.quantity)
+      throw new NotFoundException('Stock tidak cukup');
+    product.stock -= dto.quantity;
+    await this.productRepo.save(product);
+
+    const orderItem = new OrderItemEntity();
+    orderItem.product = product;
+    orderItem.quantity = dto.quantity;
+    orderItem.price = product.price;
+    const order = this.orderRepo.create({
+      user,
+      items: [orderItem],
+      totalPrice: product.price * dto.quantity,
+    });
+
+    const saveOrder = await this.orderRepo.save(order);
+    orderItem.order = saveOrder;
+    await this.orderItemRepo.save(orderItem);
+
+    return saveOrder;
   }
 
   async getUserOrders(userId: string) {

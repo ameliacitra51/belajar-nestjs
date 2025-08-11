@@ -1,3 +1,4 @@
+import { CategoryEntity } from 'src/category/entities/category.entity';
 import { UserEntity } from 'src/user/entities/user.entity';
 import {
   Entity,
@@ -26,11 +27,16 @@ export class ProductEntity {
   @Column()
   stock: number;
 
-  @Column({ type: 'json', nullable: true })
-  images: string[];
+  @Column('simple-array', { nullable: true })
+  images?: string[];
 
   @ManyToOne(() => UserEntity, (user) => user.products, { onDelete: 'CASCADE' })
   user: UserEntity;
+
+  @ManyToOne(() => CategoryEntity, (category) => category.products, {
+    onDelete: 'SET NULL',
+  })
+  category: CategoryEntity;
 
   @CreateDateColumn({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
   create_at: Date;

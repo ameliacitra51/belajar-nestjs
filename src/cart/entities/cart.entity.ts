@@ -7,6 +7,7 @@ import {
   Entity,
   ManyToOne,
   PrimaryGeneratedColumn,
+  UpdateDateColumn,
 } from 'typeorm';
 
 @Entity()
@@ -28,4 +29,7 @@ export class CartEntity {
 
   @DeleteDateColumn()
   delete_at: Date;
+
+  @UpdateDateColumn()
+  update_at: Date;
 }

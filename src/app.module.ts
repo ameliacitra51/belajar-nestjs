@@ -10,7 +10,9 @@ import { OrderModule } from './order/order.module';
 import { PaymentModule } from './payment/payment.module';
 import { APP_GUARD } from '@nestjs/core';
 import { RolesGuard } from './common/guards/roles.guard';
-import { AdminModule } from './admin/admin.module';
+import { JwtAuthGuard } from './auth/jwt-auth.guard';
+import { CategoryModule } from './category/category.module';
+import { AddressModule } from './address/address.module';
 
 @Module({
   imports: [
@@ -28,9 +30,14 @@ import { AdminModule } from './admin/admin.module';
     CartModule,
     OrderModule,
     PaymentModule,
-    AdminModule,
+    CategoryModule,
+    AddressModule,
   ],
   providers: [
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
     {
       provide: APP_GUARD,
       useClass: RolesGuard,

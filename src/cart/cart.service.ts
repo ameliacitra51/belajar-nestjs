@@ -26,6 +26,9 @@ export class CartService {
       where: { id: dto.productId },
     });
 
+    console.log('DTO:', dto.productId);
+    console.log('Product:', product?.id);
+
     if (!user || !product)
       throw new NotFoundException('User atau Product tidak ditemuka');
 
@@ -58,6 +61,7 @@ export class CartService {
     if (!cartItems) throw new NotFoundException('Item tidak ditemukan');
 
     cartItems.quantity = dto.quantity;
+    console.log('cartItems:', cartItems);
     return this.cartRepo.save(cartItems);
   }
 

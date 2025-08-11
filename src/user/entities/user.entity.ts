@@ -1,3 +1,4 @@
+import { AddressEntity } from 'src/address/entities/address.entity';
 import { CartEntity } from 'src/cart/entities/cart.entity';
 import { OrderEntity } from 'src/order/entities/order.entity';
 import { ProductEntity } from 'src/product/entities/product.entity';
@@ -30,4 +31,7 @@ export class UserEntity {
 
   @OneToMany(() => OrderEntity, (order) => order.user)
   orders: OrderEntity[];
+
+  @OneToMany(() => AddressEntity, (address) => address.user)
+  addresses: AddressEntity[];
 }

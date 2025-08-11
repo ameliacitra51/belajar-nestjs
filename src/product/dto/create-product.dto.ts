@@ -18,4 +18,7 @@ export class CreateProductDto {
   @IsArray()
   @IsString({ each: true })
   images?: string[];
+
+  @IsNotEmpty()
+  category: string;
 }

@@ -25,7 +25,7 @@ export class CartController {
     return this.cartService.addToCart(req.user.id, dto);
   }
 
-  @Get()
+  @Get(':id')
   getUserCart(@Req() req) {
     return this.cartService.findUserCart(req.user.id);
   }

@@ -20,8 +20,8 @@ import { JwtStrategy } from './jwt.strategy';
       }),
     }),
   ],
-  controllers: [AuthController], // ✅ hanya controller
-  providers: [AuthService, JwtStrategy], // ✅ strategy masuk ke providers
-  exports: [JwtStrategy], // ✅ agar bisa digunakan di module lain
+  controllers: [AuthController],
+  providers: [AuthService, JwtStrategy],
+  exports: [JwtStrategy],
 })
 export class AuthModule {}

@@ -13,6 +13,7 @@ import { OrderService } from './order.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { AuthGuard } from '@nestjs/passport';
+import { DirectOrderDto } from './dto/direct-order.dto';
 
 @Controller('order')
 export class OrderController {
@@ -21,6 +22,11 @@ export class OrderController {
   @Post('checkout/:userId')
   async checkout(@Param('userId') userId: string) {
     return this.orderService.checkout(userId);
+  }
+
+  @Post('direct-order')
+  async directOrder(@Body() dto: DirectOrderDto) {
+    return this.orderService.directOrder(dto);
   }
 
   @Get('history')
