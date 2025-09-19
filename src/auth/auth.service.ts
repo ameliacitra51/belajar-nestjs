@@ -53,9 +53,18 @@ export class AuthService {
   }
 
   async login(data: LoginDto) {
+    console.log('Login attempt:', data);
     const user = await this.userRepo.findOneBy({ email: data.email });
+    console.log('User found:', user);
+
     if (!user) {
       throw new UnauthorizedException('Email tidak ditemukan');
+    }
+
+    if (!user.password) {
+      throw new UnauthorizedException(
+        'Akun ini terdaftar lewat Google, silakan login menggunakan Google OAuth',
+      );
     }
 
     const isMatch = await bcrypt.compare(data.password, user.password);
@@ -79,10 +88,41 @@ export class AuthService {
           id: user.id,
           name: user.name,
           email: user.email,
-          password: user.password,
           role: user.role,
         },
       },
     };
   }
+
+  // async loginWithGoogle(token: string) {
+  //   const ticket = await this.client.verifyIdToken({
+  //     idToken: token,
+  //     audience: process.env.GOOGLE_CLIENT_ID as string,
+  //   });
+
+  //   const payload = ticket.getPayload();
+
+  //   if (!payload || !payload.email || !payload.name) {
+  //     throw new BadRequestException(
+  //       'Token Google tidak valid atau data user tidak lengkap',
+  //     );
+  //   }
+
+  //   const email = payload.email;
+  //   // const name = payload.name;
+  //   const name = payload.name;
+
+  //   let user = await this.userRepo.findOneBy({ email });
+  //   if (!user) {
+  //     user = this.userRepo.create({ email, name, password: null });
+  //     await this.userRepo.save(user);
+  //   }
+
+  //   const accessToken = this.jwtService.sign({
+  //     sub: user.id,
+  //     email: user.email,
+  //   });
+
+  //   return { accessToken, user };
+  // }
 }

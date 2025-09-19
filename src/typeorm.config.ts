@@ -28,5 +28,5 @@ export const typeOrmConfig = (
     CategoryEntity,
     AddressEntity,
   ],
-  synchronize: true,
+  synchronize: false,
 });

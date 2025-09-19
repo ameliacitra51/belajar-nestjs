@@ -19,4 +19,10 @@ export class AuthController {
   login(@Body() data: LoginDto) {
     return this.authService.login(data);
   }
+
+  // @Public()
+  // @Post('google')
+  // async googleLogin(@Body('token') token: string) {
+  //   return this.authService.loginWithGoogle(token);
+  // }
 }

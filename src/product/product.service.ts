@@ -52,14 +52,18 @@ export class ProductService {
       relations: ['user'],
       skip: (page - 1) * limit,
       take: limit,
-      order: {
-        create_at: 'DESC',
-      },
+      order: { create_at: 'DESC' },
     });
 
-    // return await this.productRepo.find({
-    //   relations: ['user'],
-    // });
+    // const baseUrl = process.env.BASE_URL || 'http://localhost:3000';
+    result.forEach((product) => {
+      if (product.images && product.images.length > 0) {
+        product.images = product.images.map((img) =>
+          img.startsWith('/') ? img : `/${img}`,
+        );
+      }
+    });
+
     return {
       data: result,
       totalProduct,

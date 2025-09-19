@@ -46,7 +46,7 @@ export class AddressController {
     return this.addressService.setAsDefault(id);
   }
 
-  @Put('default/:id')
+  @Put('default/:id') 
   setDefaultAddress(
     @Param('id') addressId: string,
     @Body('userId') userId: string,
